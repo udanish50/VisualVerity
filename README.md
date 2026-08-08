@@ -1,73 +1,76 @@
-# Human Study on AI-Generated Images
+# VisualVerity
 
-## Overview
+[![CI](https://github.com/udanish50/VisualVerity/actions/workflows/ci.yml/badge.svg)](https://github.com/udanish50/VisualVerity/actions/workflows/ci.yml)
 
-This repository contains data and findings from a comprehensive human study aimed at evaluating AI-generated images. The focus is on understanding the effectiveness of current metrics in assessing image quality and the development of a statistically validated subjective assessment framework. 
+Research resources and reproducible analysis utilities for **Visual Verity**, the human-centred framework used in:
 
-## Ethics Approval
+> **Towards a unified evaluation framework: integrating human perception and metrics for AI-generated images**  
+> Memoona Aziz, Umair Rehman, Muhammad Umair Danish, Syed Ali, Amir Zaib Abbasi  
+> *Multimedia Systems* 31, 180 (2025)  
+> DOI: `10.1007/s00530-025-01769-7`
 
-This study, titled "Visual Verity: A Study of AI-Generated Art/Images" (Short Title: Visual Verity), has been approved by the Western University Non-Medical Research Ethics Board (NMREB). Approval was issued on May 7, 2024, and remains valid until May 7, 2025, conditional on timely submission and acceptance of NMREB Continuing Ethics Review.
+The publication itself identifies this repository as the location of supporting data and code.
 
-- **Approval Date**: May 7, 2024
-- **Expiry Date**: May 7, 2025
-- **Ethics Officer**: Melanie Munroe
-- **NMREB Chair**: Dr. Isha DeCoito
+## What this repository covers
 
-The study conforms to the ethical guidelines of the Tri-Council Policy Statement Ethical Conduct for Research Involving Humans (TCPS2), the Ontario Personal Health Information Protection Act (PHIPA, 2004), and the applicable laws and regulations of Ontario. 
+Visual Verity studies three complementary dimensions of AI-generated images:
 
-## Dataset Description
+1. **Photorealism** — how convincingly an image resembles a real photograph.
+2. **Image quality** — clarity, colour, artifacts, resolution and overall visual quality.
+3. **Text-image alignment** — how faithfully an image represents its caption/prompt.
 
-The dataset consists of responses from a demography questionnaire and various AI-generated images evaluated by participants. Here are some highlights of the dataset:
+The software layer adds reproducible utilities for:
 
-### Demography Questionnaire
+- validated questionnaire definitions and construct scoring;
+- Cronbach's alpha, KMO and Bartlett diagnostics;
+- Interpolative Binning Scale (IBS) transformations;
+- Neural Features Similarity Score (NFSS) from reported components;
+- MAD and MAPE comparisons between human and computational scores;
+- aggregate values reported in the publication;
+- tests, CI, examples and reproducibility documentation.
 
-The following questions were asked to participants to understand their background:
+## Existing study materials are preserved
 
-- **Gender**
-- **Age**
-- **Educational Qualification**
-- **Experience with AI or Computer-Generated Images**
-- **Frequency of viewing digital images or graphics**
-- **Experience in graphic design, photography, or related fields**
-- **Country of residence**
+This repository already contained human-study resources (`data/`, `results/`, `survey/`, and related materials). The research-release updater supplied with this project **does not delete those directories**. It creates a remote backup branch before modifying `main` and overlays the software/reproducibility layer onto the repository.
 
-### Respondent Profiles
+## Installation
 
-Respondent profiles are summarized based on their responses to the demographic questions, providing insights into the diversity and background of the study participants.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install -e '.[analysis,dev]'
+pytest
+```
 
-## Survey Components
+## Quick examples
 
-### Photorealism
+```python
+from visualverity import ibs_scale, nfss_from_components
 
-This component evaluates how realistically AI-generated images mimic real-world visuals. Questions focus on the natural appearance of images, the authenticity of details, and the believability of textures and lighting.
+print(ibs_scale("ssim", 0.45))
+print(nfss_from_components(0.72, 0.18, 0.80, 5.1))
+```
 
-### Image Quality
+CLI:
 
-This section assesses the technical aspects of image clarity, including sharpness, color accuracy, and the presence of any digital artifacts. It gauges overall visual appeal and how well the images meet expected quality standards for various uses.
+```bash
+visualverity ibs ssim 0.45
+visualverity nfss 0.72 0.18 0.80 5.1
+```
 
-### Text-Image Alignment
+## Reproducibility caveats
 
-This part examines the coherence between the text descriptions and the AI-generated images. It assesses how accurately the images reflect the described content, ensuring that the visuals and text are harmoniously aligned.
+The paper contains a small arithmetic discrepancy in the worked IBS example: the printed equation gives 3.60 for SSIM=0.45, while the next line reports 3.55. This repository documents both rather than silently changing the publication. See [`docs/reproducibility.md`](docs/reproducibility.md).
 
-## Research Objectives
+## Data and privacy
 
-The study aims to:
+Human-subject data require special handling. The code license does **not** automatically grant rights to reuse the existing participant data or survey documents. See [`docs/data-and-ethics.md`](docs/data-and-ethics.md).
 
-1. Analyze architectural variances and output quality of advanced AI generative models.
-2. Evaluate generated image models using a mix of objective (statistical and pre-trained model based) and subjective metrics.
-3. Develop and validate a subjective metric that considers human judgment as the ground truth.
-4. Assess the variation of output from selected models against objective and subjective metrics.
+## Citation
 
-## Tables and Findings
+See [`CITATION.cff`](CITATION.cff) and [`paper.bib`](paper.bib).
 
-Responses from participants across various metrics are detailed, providing insights into human perception of photorealism, image quality, and text-image alignment in both camera-generated and AI-generated images.
+## License
 
-## Discussion and Implications
-
-The findings highlight the challenges and opportunities in using subjective assessments to evaluate AI-generated images. The study underscores the need for robust, human-centered metrics that align more closely with human visual perception.
-
-## Acknowledgments
-
-- Thanks to all participants and contributors to this study.
-- Special thanks to the institutions and platforms that supported this research.
-- Western University Non-Medical Research Ethics Board (NMREB) for their review and approval of this study.
+New source code in this research-release overlay is provided under the MIT License in [`LICENSE-CODE`](LICENSE-CODE). Existing study data and survey materials remain subject to their original consent, ethics, and repository terms.

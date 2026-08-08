@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use VisualVerity, please cite the associated paper."
+title: "VisualVerity"
+version: 1.0.0
+type: software
+authors:
+  - family-names: Aziz
+    given-names: Memoona
+  - family-names: Rehman
+    given-names: Umair
+  - family-names: Danish
+    given-names: Muhammad Umair
+  - family-names: Ali
+    given-names: Syed
+  - family-names: Abbasi
+    given-names: Amir Zaib
+repository-code: "https://github.com/udanish50/VisualVerity"
+preferred-citation:
+  type: article
+  title: "Towards a unified evaluation framework: integrating human perception and metrics for AI-generated images"
+  authors:
+    - family-names: Aziz
+      given-names: Memoona
+    - family-names: Rehman
+      given-names: Umair
+    - family-names: Danish
+      given-names: Muhammad Umair
+    - family-names: Ali
+      given-names: Syed
+    - family-names: Abbasi
+      given-names: Amir Zaib
+  journal: "Multimedia Systems"
+  year: 2025
+  volume: 31
+  doi: "10.1007/s00530-025-01769-7"

@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a reproducible software issue
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include commands or a small code example. Do not attach participant data.
+    validations:
+      required: true

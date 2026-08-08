@@ -1,0 +1,14 @@
+dimension,source,mean
+photorealism,Camera,4.06
+photorealism,DALL-E 2,3.63
+photorealism,GLIDE,2.04
+photorealism,Stable Diffusion,3.30
+photorealism,DALL-E 3,2.75
+image_quality,Camera,3.57
+image_quality,DALL-E 2,3.91
+image_quality,GLIDE,2.10
+image_quality,Stable Diffusion,3.73
+image_quality,DALL-E 3,3.98
+text_image_alignment,Camera,4.07
+text_image_alignment,DALL-E 2,3.11
+text_image_alignment,DALL-E 3,3.65
